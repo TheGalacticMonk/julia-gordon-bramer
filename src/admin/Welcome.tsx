@@ -35,7 +35,6 @@ export default async function Welcome({ payload, permissions, user }: Props) {
   const url = (path: `/${string}`) => formatAdminURL({ adminRoute, path })
   const canEditPage = (slug: string) => Boolean(permissions?.globals?.[slug]?.update)
   const canAdd = (slug: string) => Boolean(permissions?.collections?.[slug]?.create)
-  const canRead = (slug: string) => Boolean(permissions?.collections?.[slug]?.read)
 
   const page = (slug: string, title: string, text: string, icon: IconName): Task => ({
     title,
@@ -58,14 +57,6 @@ export default async function Welcome({ payload, permissions, user }: Props) {
     href: url(`/collections/${slug}/create`),
     allowed: canAdd(slug),
     more: { href: url(`/collections/${slug}`), label: moreLabel },
-  })
-
-  const list = (slug: string, title: string, text: string, icon: IconName): Task => ({
-    title,
-    text,
-    icon,
-    href: url(`/collections/${slug}`),
-    allowed: canRead(slug),
   })
 
   const sections: { heading: string; tasks: Task[] }[] = [
@@ -124,17 +115,18 @@ export default async function Welcome({ payload, permissions, user }: Props) {
           'calendar',
           'See all events',
         ),
+        add(
+          'press-quotes',
+          'Add a press quote',
+          'A quote for “In the Press” on your Home page.',
+          'quote',
+          'See all quotes, edit or reorder',
+        ),
       ],
     },
     {
-      heading: 'Quotes',
+      heading: 'Your website',
       tasks: [
-        list(
-          'press-quotes',
-          'Edit In the Press',
-          'Change the press quotes on your Home page.',
-          'quote',
-        ),
         {
           title: 'View your website',
           text: 'Opens the live site in a new tab.',

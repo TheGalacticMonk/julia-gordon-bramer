@@ -9,7 +9,6 @@ import { revalidateTag } from 'next/cache'
 import { adminOnlyField } from '../access/editorVisibility'
 import { livePreviewFor } from '../utilities/livePreview'
 import { anyone } from '../access/anyone'
-import { admin } from '../access/admin'
 import { authenticated } from '../access/authenticated'
 
 // The homepage's "In the Press" module (PressStrip/Component.tsx) caches its featured-quotes
@@ -30,14 +29,16 @@ const revalidatePressQuotesDelete: CollectionAfterDeleteHook = ({ doc, req: { co
 
 export const PressQuotes: CollectionConfig = {
   slug: 'press-quotes',
+  // Drag-to-reorder in the list, same as Books: the homepage shows the quotes in this order.
+  orderable: true,
+  defaultSort: '_order',
   labels: {
     singular: 'Press quote',
     plural: 'In the Press',
   },
   access: {
-    // Julia edits the quotes that are there; adding or removing one is a developer job.
-    create: admin,
-    delete: admin,
+    create: authenticated,
+    delete: authenticated,
     read: anyone,
     update: authenticated,
   },
@@ -51,7 +52,14 @@ export const PressQuotes: CollectionConfig = {
     group: 'Add & edit',
     livePreview: livePreviewFor('/?preview=quotes#press'),
     description:
-      'The quotes shown in “In the Press” on your homepage. Open a quote to change its wording or who said it, then click Save — the preview beside it shows the homepage.',
+      'The quotes shown in “In the Press” on your homepage. To add one: click “Create New”, fill in the quote and who said it, then click Save. To change one, open it and click Save. To remove one, tick its box and click Delete. Drag the ⋮⋮ handle in the list to change the order they appear in.',
+    pagination: {
+      defaultLimit: 50,
+      limits: [25, 50, 100],
+    },
+    components: {
+      beforeList: ['@/components/EnsureOrderableSort'],
+    },
   },
   fields: [
     {

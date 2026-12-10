@@ -315,13 +315,14 @@ export interface Book {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * The quotes shown in “In the Press” on your homepage. Open a quote to change its wording or who said it, then click Save — the preview beside it shows the homepage.
+ * The quotes shown in “In the Press” on your homepage. To add one: click “Create New”, fill in the quote and who said it, then click Save. To change one, open it and click Save. To remove one, tick its box and click Delete. Drag the ⋮⋮ handle in the list to change the order they appear in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-quotes".
  */
 export interface PressQuote {
   id: number;
+  _order?: string | null;
   /**
    * Just the words, without quotation marks — the website adds them.
    */
@@ -729,6 +730,7 @@ export interface EventsSelect<T extends boolean = true> {
  * via the `definition` "press-quotes_select".
  */
 export interface PressQuotesSelect<T extends boolean = true> {
+  _order?: T;
   quote?: T;
   source?: T;
   sourceUrl?: T;

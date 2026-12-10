@@ -22,7 +22,9 @@ const queryFeaturedQuotes = unstable_cache(
     const result = await payload.find({
       collection: 'press-quotes',
       depth: 0,
-      limit: 6,
+      // Same order as the drag-and-drop list in the CMS. No cap: every quote Julia adds shows.
+      sort: '_order',
+      pagination: false,
       where: { featured: { equals: true } },
     })
     return result.docs

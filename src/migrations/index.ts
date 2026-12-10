@@ -6,6 +6,8 @@ import * as migration_20260926_220445_remove_cms_menu_items from './20260926_220
 import * as migration_20260926_231500_fix_essay_and_book_order from './20260926_231500_fix_essay_and_book_order';
 import * as migration_20260927_005926_remove_contact_details_fields from './20260927_005926_remove_contact_details_fields';
 import * as migration_20260930_213615 from './20260930_213615';
+import * as migration_20261002_000000_correct_social_links from './20261002_000000_correct_social_links';
+import * as migration_20261210_223332_press_quotes_orderable from './20261210_223332_press_quotes_orderable';
 
 export const migrations = [
   {
@@ -46,6 +48,16 @@ export const migrations = [
   {
     up: migration_20260930_213615.up,
     down: migration_20260930_213615.down,
-    name: '20260930_213615'
+    name: '20260930_213615',
+  },
+  {
+    up: migration_20261002_000000_correct_social_links.up,
+    down: migration_20261002_000000_correct_social_links.down,
+    name: '20261002_000000_correct_social_links',
+  },
+  {
+    up: migration_20261210_223332_press_quotes_orderable.up,
+    down: migration_20261210_223332_press_quotes_orderable.down,
+    name: '20261210_223332_press_quotes_orderable'
   },
 ];

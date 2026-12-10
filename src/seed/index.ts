@@ -453,8 +453,8 @@ const pressQuotes: Array<{ quote: string; source: string; context?: string }> = 
 ]
 
 const socialLinks = [
-  { platform: 'instagram' as const, url: 'https://www.instagram.com/jgordonbramer/' },
-  { platform: 'x' as const, url: 'https://x.com/JGordonBramer' },
+  { platform: 'instagram' as const, url: 'https://instagram.com/jgordonbramer/' },
+  { platform: 'x' as const, url: 'https://x.com/jgordonbramer' },
 ]
 
 // format is lexical's text-node bitmask: bold=1, italic=2 — used for the closing
