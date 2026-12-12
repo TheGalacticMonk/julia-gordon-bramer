@@ -8,6 +8,7 @@ import * as migration_20260927_005926_remove_contact_details_fields from './2026
 import * as migration_20260930_213615 from './20260930_213615';
 import * as migration_20261002_000000_correct_social_links from './20261002_000000_correct_social_links';
 import * as migration_20261210_223332_press_quotes_orderable from './20261210_223332_press_quotes_orderable';
+import * as migration_20261211_000000_press_mentions_headline from './20261211_000000_press_mentions_headline';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261210_223332_press_quotes_orderable.up,
     down: migration_20261210_223332_press_quotes_orderable.down,
-    name: '20261210_223332_press_quotes_orderable'
+    name: '20261210_223332_press_quotes_orderable',
+  },
+  {
+    up: migration_20261211_000000_press_mentions_headline.up,
+    down: migration_20261211_000000_press_mentions_headline.down,
+    name: '20261211_000000_press_mentions_headline',
   },
 ];

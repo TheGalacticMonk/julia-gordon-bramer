@@ -13,7 +13,7 @@ You'll see your **home screen**. It has big buttons for the things you'll do mos
 
 - **Edit a page:** Home, Tarot, Decoding Sylvia Plath, Books, Events and Contact.
 - **Add to your website:** a new essay, a new book, or a new upcoming event.
-- **Quotes:** your "In the Press" quotes.
+- **In the Press:** quotes, and links to articles written about you.
 
 You can always get back to the home screen by clicking the star at the top left.
 
@@ -74,7 +74,18 @@ An event disappears from the website by itself once its date has passed.
 
 ## In the Press
 
-**Edit In the Press** lets you change the quotes shown on your Home page. Open a quote, change the words or who said it, and press **Save**. It goes live straight away. You edit the quotes that are there; you don't add or delete them (ask your developer if you'd like a new one added).
+**In the Press** is the strip on your Home page with quotes and articles about you.
+
+**Adding an article a publication wrote about you**
+1. Click **Add a press mention**.
+2. Type the **Publication** (for example "Riverfront Times").
+3. Open the article in your browser, copy its address from the top of the window, and paste it into **Link to the article**.
+4. Optional: type the **Article headline**, and a short **Quote** from it.
+5. Press **Save**. It goes live straight away.
+
+On your website it appears as a card people can click to read the article. If you leave the link empty, it shows as a plain quote instead.
+
+**Changing or removing one:** open **In the Press** from your home screen, open the entry and change it, then press **Save**. To remove one, tick its box in the list and click **Delete**. Drag the ⋮⋮ handle to change the order.
 
 ---
 

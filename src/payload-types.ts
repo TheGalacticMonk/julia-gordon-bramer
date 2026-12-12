@@ -315,7 +315,7 @@ export interface Book {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * The quotes shown in “In the Press” on your homepage. To add one: click “Create New”, fill in the quote and who said it, then click Save. To change one, open it and click Save. To remove one, tick its box and click Delete. Drag the ⋮⋮ handle in the list to change the order they appear in.
+ * Your press mentions, shown in “In the Press” on your homepage — a quote, a link to an article a publication wrote about you, or both. To add one: click “Create New”, fill in the publication and the link and/or quote, then click Save. To change one, open it and click Save. To remove one, tick its box and click Delete. Drag the ⋮⋮ handle in the list to change the order they appear in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "press-quotes".
@@ -324,16 +324,23 @@ export interface PressQuote {
   id: number;
   _order?: string | null;
   /**
-   * Just the words, without quotation marks — the website adds them.
-   */
-  quote: string;
-  /**
-   * Who said it — e.g. "Riverfront Times" or "CBS Radio"
+   * Who it’s from — e.g. "Riverfront Times" or "CBS Radio"
    */
   source: string;
+  /**
+   * Paste the web address of the article. It then shows on your homepage as a card people can click to read it.
+   */
   sourceUrl?: string | null;
   /**
-   * e.g. "on Tarot Life Lessons" — shown in small type under the source
+   * The title of the article, as the publication printed it.
+   */
+  headline?: string | null;
+  /**
+   * Just the words, without quotation marks — the website adds them.
+   */
+  quote?: string | null;
+  /**
+   * e.g. "2013" or "on Tarot Life Lessons" — shown in small type under the publication
    */
   context?: string | null;
   featured?: boolean | null;
@@ -731,9 +738,10 @@ export interface EventsSelect<T extends boolean = true> {
  */
 export interface PressQuotesSelect<T extends boolean = true> {
   _order?: T;
-  quote?: T;
   source?: T;
   sourceUrl?: T;
+  headline?: T;
+  quote?: T;
   context?: T;
   featured?: T;
   updatedAt?: T;

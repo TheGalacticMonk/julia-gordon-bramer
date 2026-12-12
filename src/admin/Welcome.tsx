@@ -117,10 +117,10 @@ export default async function Welcome({ payload, permissions, user }: Props) {
         ),
         add(
           'press-quotes',
-          'Add a press quote',
-          'A quote for “In the Press” on your Home page.',
+          'Add a press mention',
+          'A quote, or a link to an article about you, for “In the Press” on your Home page.',
           'quote',
-          'See all quotes, edit or reorder',
+          'See all press mentions, edit or reorder',
         ),
       ],
     },
@@ -238,7 +238,7 @@ const itemKinds = [
   { slug: 'posts', kind: 'Essay', titleField: 'title' },
   { slug: 'books', kind: 'Book', titleField: 'title' },
   { slug: 'events', kind: 'Event', titleField: 'title' },
-  { slug: 'press-quotes', kind: 'Press quote', titleField: 'source' },
+  { slug: 'press-quotes', kind: 'Press mention', titleField: 'source' },
 ] as const
 
 const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
